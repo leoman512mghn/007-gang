@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>007 GANG - العصابة الأقوى</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed&family=Orbitron&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #FFFFFF;
+            --accent-red: #DC143C;
+            --charcoal: #2C2C2C;
+            --silver: #C0C0C0;
+        }
+        
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            overflow-x: hidden;
+        }
+        
+        .gang-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .digital-text {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(45deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('resources/hero-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .glitch-effect {
+            position: relative;
+        }
+        
+        .glitch-effect:hover {
+            animation: glitch 0.3s ease-in-out;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .pulse-red {
+            animation: pulse-red 2s infinite;
+        }
+        
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 20, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0); }
+        }
+        
+        .scanline {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scanline::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 50%, rgba(255,255,255,0.03) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-red);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.3);
+        }
+        
+        .form-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 2px rgba(220, 20, 60, 0.2);
+            outline: none;
+        }
+        
+        .btn-gang {
+            background: linear-gradient(45deg, var(--accent-red), #B91C3C);
+            border: none;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gang:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.4);
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Posts Section Styles */
+        .post-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .post-card:hover {
+            border-color: var(--accent-red);
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.2);
+        }
+        
+        .priority-urgent {
+            border-left: 4px solid #DC143C;
+        }
+        
+        .priority-important {
+            border-left: 4px solid #FFD700;
+        }
+        
+        .priority-normal {
+            border-left: 4px solid #C0C0C0;
+        }
+        
+        .comment-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            margin: 0.5rem 0;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+        
+        .reaction-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            margin: 0.25rem;
+        }
+        
+        .reaction-btn:hover {
+            background: var(--accent-red);
+            transform: scale(1.1);
+        }
+        
+        .reaction-btn.active {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particle-canvas" class="particle-canvas"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-90 backdrop-blur-sm border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="resources/gang-logo.png" alt="007 GANG" class="h-10 w-10">
+                    <span class="gang-title text-2xl">007 GANG</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-white hover:text-red-500">الرئيسية</a>
+                    <a href="#posts" class="nav-link text-white hover:text-red-500">الإعلانات</a>
+                    <a href="#about" class="nav-link text-white hover:text-red-500">من نحن</a>
+                    <a href="#join" class="nav-link text-white hover:text-red-500">انضمام</a>
+                    <a href="rules.html" class="nav-link text-white hover:text-red-500">القوانين</a>
+                    <a href="admin.html" class="nav-link text-red-500">الإدارة</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative scanline">
+        <div class="container mx-auto px-6 text-center">
+            <div class="fade-in">
+                <h1 class="gang-title text-6xl md:text-8xl mb-6 glitch-effect">
+                    <span id="typed-title"></span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto digital-text">
+                    العصابة الأقوى في المدينة. انضم إلينا وكن جزءاً من العائلة.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('posts')" class="btn-gang px-8 py-4 rounded-lg pulse-red">
+                        الإعلانات
+                    </button>
+                    <button onclick="scrollToSection('join')" class="border border-white px-8 py-4 rounded-lg hover:bg-white hover:text-black transition-all duration-300">
+                        انضم الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Posts Section -->
+    <section id="posts" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="gang-title text-5xl mb-6">الإعلانات والأخبار</h2>
+                <p class="text-xl max-w-2xl mx-auto">
+                    تابع أحدث الإعلانات والأخبار من إدارة 007 GANG
+                </p>
+            </div>
+            
+            <div id="posts-container" class="space-y-6">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="gang-title text-5xl mb-6">من نحن</h2>
+                <p class="text-xl max-w-3xl mx-auto">
+                    007 GANG هي واحدة من أقوى العصابات في المدينة. نحن مجموعة من المحترفين الذين يعملون معاً كفريق واحد.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-black p-8 rounded-lg text-center fade-in">
+                    <div class="text-4xl mb-4">💪</div>
+                    <h3 class="text-2xl font-bold mb-4">القوة</h3>
+                    <p>نحن الأقوى في المدينة مع أفضل المعدات والتكتيكات</p>
+                </div>
+                
+                <div class="card-hover bg-black p-8 rounded-lg text-center fade-in">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="text-2xl font-bold mb-4">الولاء</h3>
+                    <p>نقف معاً في كل المواقف ونحمي أعضاء العصابة</p>
+                </div>
+                
+                <div class="card-hover bg-black p-8 rounded-lg text-center fade-in">
+                    <div class="text-4xl mb-4">🏆</div>
+                    <h3 class="text-2xl font-bold mb-4">الانتصار</h3>
+                    <p>نحقق الانتصار في كل معركة ونهزم كل خصم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Join Section -->
+    <section id="join" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center fade-in">
+                <h2 class="gang-title text-5xl mb-6">انضم إلينا</h2>
+                <p class="text-xl mb-12">املأ النموذج أدناه وسنراجع طلبك قريباً</p>
+                
+                <form id="gang-form" class="space-y-6">
+                    <div>
+                        <input type="text" id="name" placeholder="الاسم الكامل" 
+                               class="form-input w-full px-4 py-3 rounded-lg" required>
+                    </div>
+                    
+                    <div>
+                        <input type="number" id="age" placeholder="العمر" 
+                               class="form-input w-full px-4 py-3 rounded-lg" required>
+                    </div>
+                    
+                    <div>
+                        <textarea id="experience" placeholder="الخبرات السابقة" 
+                                  class="form-input w-full px-4 py-3 rounded-lg h-32" required></textarea>
+                    </div>
+                    
+                    <div>
+                        <input type="text" id="discord" placeholder="ID حساب ديسكورد" 
+                               class="form-input w-full px-4 py-3 rounded-lg" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-gang w-full py-4 rounded-lg text-lg">
+                        تقديم الطلب
+                    </button>
+                </form>
+                
+                <div id="form-message" class="mt-6 text-center hidden"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-4 mb-4">
+                <img src="resources/gang-logo.png" alt="007 GANG" class="h-8 w-8">
+                <span class="gang-title text-2xl">007 GANG</span>
+            </div>
+            <p class="text-gray-400">&copy; 2024 007 GANG. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <!-- Post Modal -->
+    <div id="post-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 p-6 rounded-lg max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                <button onclick="closePostModal()" class="text-gray-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="modal-content" class="mb-6"></div>
+            
+            <!-- Reactions -->
+            <div id="modal-reactions" class="mb-6">
+                <h4 class="text-lg font-bold mb-3">التفاعلات:</h4>
+                <div class="flex flex-wrap">
+                    <button onclick="addReaction('👍')" class="reaction-btn">👍 <span id="reaction-👍">0</span></button>
+                    <button onclick="addReaction('❤️')" class="reaction-btn">❤️ <span id="reaction-❤️">0</span></button>
+                    <button onclick="addReaction('🔥')" class="reaction-btn">🔥 <span id="reaction-🔥">0</span></button>
+                    <button onclick="addReaction('💪')" class="reaction-btn">💪 <span id="reaction-💪">0</span></button>
+                    <button onclick="addReaction('🎯')" class="reaction-btn">🎯 <span id="reaction-🎯">0</span></button>
+                </div>
+            </div>
+            
+            <!-- Comments -->
+            <div class="mb-6">
+                <h4 class="text-lg font-bold mb-3">التعليقات:</h4>
+                <div id="modal-comments" class="space-y-3 mb-4 max-h-60 overflow-y-auto"></div>
+                
+                <!-- Add Comment Form -->
+                <div class="flex space-x-2">
+                    <input type="text" id="comment-input" placeholder="أضف تعليق..." 
+                           class="form-input flex-1 px-3 py-2 rounded-lg">
+                    <button onclick="addComment()" class="btn-gang px-4 py-2 rounded-lg">
+                        إضافة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+    <script src="posts.js"></script>
+</body>
+</html>

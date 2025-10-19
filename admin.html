@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - 007 GANG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Condensed&family=Orbitron&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #FFFFFF;
+            --accent-red: #DC143C;
+            --charcoal: #2C2C2C;
+            --silver: #C0C0C0;
+        }
+        
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            overflow-x: hidden;
+        }
+        
+        .gang-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .digital-text {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .admin-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-card:hover {
+            border-color: var(--accent-red);
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.2);
+        }
+        
+        .form-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 2px rgba(220, 20, 60, 0.2);
+            outline: none;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(45deg, var(--accent-red), #B91C3C);
+            border: none;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.4);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .post-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .post-card:hover {
+            border-color: var(--accent-red);
+        }
+        
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .chat-message {
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-red);
+        }
+        
+        .hidden-section {
+            display: none;
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-90 backdrop-blur-sm border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="resources/gang-logo.png" alt="007 GANG" class="h-10 w-10">
+                    <span class="gang-title text-2xl">007 GANG - لوحة الإدارة</span>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="index.html" class="nav-link text-white hover:text-red-500">الرئيسية</a>
+                    <a href="#" onclick="logout()" class="nav-link text-red-500">تسجيل الخروج</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Login Section -->
+    <section id="login-section" class="pt-32 pb-16 min-h-screen">
+        <div class="container mx-auto px-6">
+            <div class="max-w-md mx-auto">
+                <div class="admin-card p-8 rounded-lg text-center">
+                    <img src="resources/gang-logo.png" alt="007 GANG" class="h-20 w-20 mx-auto mb-6">
+                    <h1 class="gang-title text-4xl mb-8">تسجيل الدخول</h1>
+                    
+                    <form id="admin-login-form" class="space-y-6">
+                        <div>
+                            <input type="text" id="admin-username" placeholder="اسم المستخدم" 
+                                   class="form-input w-full px-4 py-3 rounded-lg" required>
+                        </div>
+                        
+                        <div>
+                            <input type="password" id="admin-password" placeholder="كلمة المرور" 
+                                   class="form-input w-full px-4 py-3 rounded-lg" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-admin w-full py-3 rounded-lg text-lg">
+                            دخول
+                        </button>
+                    </form>
+                    
+                    <div id="login-message" class="mt-4 text-center hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Admin Dashboard -->
+    <section id="dashboard-section" class="pt-32 pb-16 min-h-screen hidden-section">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Posting Section -->
+                <div class="lg:col-span-2">
+                    <div class="admin-card p-6 rounded-lg mb-8">
+                        <h2 class="gang-title text-3xl mb-6">نشر إعلان جديد</h2>
+                        
+                        <form id="post-form" class="space-y-4">
+                            <div>
+                                <input type="text" id="post-title" placeholder="عنوان الإعلان" 
+                                       class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                            
+                            <div>
+                                <textarea id="post-content" placeholder="محتوى الإعلان" 
+                                          class="form-input w-full px-4 py-3 rounded-lg h-32" required></textarea>
+                            </div>
+                            
+                            <div>
+                                <select id="post-priority" class="form-input w-full px-4 py-3 rounded-lg">
+                                    <option value="normal">عادي</option>
+                                    <option value="important">مهم</option>
+                                    <option value="urgent">عاجل</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex space-x-4">
+                                <button type="submit" class="btn-admin px-6 py-3 rounded-lg">
+                                    نشر
+                                </button>
+                                <button type="button" onclick="previewPost()" class="border border-gray-500 px-6 py-3 rounded-lg hover:bg-gray-500 transition-all">
+                                    معاينة
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="post-message" class="mt-4 text-center hidden"></div>
+                    </div>
+                    
+                    <!-- Published Posts -->
+                    <div class="admin-card p-6 rounded-lg">
+                        <h2 class="gang-title text-3xl mb-6">المنشورات السابقة</h2>
+                        <div id="published-posts" class="space-y-4">
+                            <!-- Posts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Chat & Info -->
+                <div class="space-y-8">
+                    <!-- Admin Info -->
+                    <div class="admin-card p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-4">معلومات المدير</h3>
+                        <div class="space-y-2">
+                            <p><span class="text-gray-400">الاسم:</span> <span id="admin-name">-</span></p>
+                            <p><span class="text-gray-400">آخر دخول:</span> <span id="last-login">-</span></p>
+                            <p><span class="text-gray-400">المنشورات:</span> <span id="posts-count">0</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Chat -->
+                    <div class="admin-card p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-4">شات الإدارة</h3>
+                        
+                        <div id="admin-chat" class="chat-container rounded-lg mb-4">
+                            <!-- Chat messages will appear here -->
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <input type="text" id="chat-input" placeholder="اكتب رسالة..." 
+                                   class="form-input flex-1 px-3 py-2 rounded-lg">
+                            <button onclick="sendMessage()" class="btn-admin px-4 py-2 rounded-lg">
+                                إرسال
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="admin-card p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-4">إجراءات سريعة</h3>
+                        <div class="space-y-2">
+                            <button onclick="clearAllPosts()" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition-all">
+                                مسح جميع المنشورات
+                            </button>
+                            <button onclick="exportData()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-all">
+                                تصدير البيانات
+                            </button>
+                            <button onclick="window.location.href='index.html'" class="w-full bg-gray-600 hover:bg-gray-700 text-white py-2 rounded-lg transition-all">
+                                عرض الموقع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script src="admin.js"></script>
+</body>
+</html>
